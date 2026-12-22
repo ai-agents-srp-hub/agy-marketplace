@@ -1,0 +1,26 @@
+{
+  "name": "agy-marketplace",
+  "displayName": "AI Agents SRP Hub - Antigravity Marketplace",
+  "description": "ai-agents-srp-hub의 Google Antigravity 전용 플러그인 마켓플레이스 카탈로그입니다.",
+  "owner": {
+    "name": "ai-agents-srp-hub",
+    "url": "https://github.com/ai-agents-srp-hub"
+  },
+  "plugins": [
+    {
+      "name": "agy-plugin-merge-request-pipeline",
+      "displayName": "Antigravity Merge Request Pipeline",
+      "version": "2.1.2",
+      "description": "git worktree 격리 환경 기반으로 작업 브랜치(develop-yyyyMMdd-{랜덤8자})에서 develop 및 main 브랜치로의 순차 PR/MR 생성, 머지 완료 실시간 감지 및 Fast-Forward 동기화 파이프라인을 제공하는 플러그인입니다.",
+      "author": {
+        "name": "ai-agents-srp-hub"
+      },
+      "repository": "https://github.com/ai-agents-srp-hub/agy-plugin-merge-request-pipeline",
+      "license": "Apache-2.0",
+      "source": {
+        "url": "https://github.com/ai-agents-srp-hub/agy-plugin-merge-request-pipeline/archive/d91b2b52dac4488431c5416c8048bd28bbeb4269.zip",
+        "sha256": "5aa237fc873d823cd604416548b0ae4c7f47bab01b0598d6e6190c2d2a8835c4"
+      }
+    }
+  ]
+}
