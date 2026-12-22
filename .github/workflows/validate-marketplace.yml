@@ -1,0 +1,51 @@
+name: Validate Antigravity Marketplace
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate marketplace.json syntax and schema
+        run: |
+          jq empty marketplace.json
+          python3 - <<'PY'
+          import json, re, sys
+
+          with open("marketplace.json", encoding="utf-8") as f:
+              data = json.load(f)
+
+          errors = []
+          if not data.get("name"):
+              errors.append("Missing top-level 'name'")
+          plugins = data.get("plugins")
+          if not isinstance(plugins, list) or not plugins:
+              errors.append("'plugins' must be a non-empty array")
+          else:
+              for idx, plugin in enumerate(plugins):
+                  name = plugin.get("name", "")
+                  if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", name):
+                      errors.append(f"plugins[{idx}].name invalid kebab-case: {name!r}")
+                  src = plugin.get("source")
+                  if not isinstance(src, dict):
+                      errors.append(f"plugins[{idx}].source must be an object")
+                      continue
+                  url = src.get("url", "")
+                  sha = src.get("sha256", "")
+                  if not url.startswith("https://github.com/ai-agents-srp-hub/"):
+                      errors.append(f"plugins[{idx}].source.url must reference ai-agents-srp-hub: {url!r}")
+                  if not re.match(r"^[a-f0-9]{64}$", sha):
+                      errors.append(f"plugins[{idx}].source.sha256 must be 64-char hex: {sha!r}")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"Validated {len(plugins)} Antigravity marketplace plugin(s).")
+          PY
