@@ -8,6 +8,8 @@
 | :--- | :---: | :--- | :--- |
 | `agy-plugin-merge-request-pipeline` | `2.1.2` | `git worktree` 격리 환경 기반 `develop` → `main` 순차 PR/MR 생성, 머지 완료 실시간 감지 및 Fast-Forward 동기화 파이프라인 | [agy-plugin-merge-request-pipeline](https://github.com/ai-agents-srp-hub/agy-plugin-merge-request-pipeline) |
 
+| `agy-plugin-docs-governance` | `1.0.0` | `STD-DOC-001` 표준 기반 프로젝트 문서(`docs/`)·통합 Wiki·이슈 거버넌스 상시 규칙 및 내용별 6개 전문 스킬 올인원 번들 | [agy-plugin-docs-governance](https://github.com/ai-agents-srp-hub/agy-plugin-docs-governance) |
+
 ## 설치 방법
 
 Google Antigravity CLI(`agy`)에서 각 플러그인 저장소 URL로 직접 설치할 수 있습니다.
@@ -15,6 +17,9 @@ Google Antigravity CLI(`agy`)에서 각 플러그인 저장소 URL로 직접 설
 ```bash
 # Antigravity Merge Request Pipeline 설치
 agy plugin install https://github.com/ai-agents-srp-hub/agy-plugin-merge-request-pipeline
+
+# Antigravity Docs Governance 설치
+agy plugin install https://github.com/ai-agents-srp-hub/agy-plugin-docs-governance
 
 # 설치된 플러그인 확인
 agy plugin list

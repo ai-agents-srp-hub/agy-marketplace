@@ -23,6 +23,22 @@
         "url": "https://github.com/ai-agents-srp-hub/agy-plugin-merge-request-pipeline/archive/d91b2b52dac4488431c5416c8048bd28bbeb4269.zip",
         "sha256": "5aa237fc873d823cd604416548b0ae4c7f47bab01b0598d6e6190c2d2a8835c4"
       }
+    },
+    {
+      "name": "agy-plugin-docs-governance",
+      "displayName": "Antigravity Docs Governance",
+      "version": "1.0.0",
+      "description": "STD-DOC-001 표준 기반 프로젝트 문서(docs/)·통합 Wiki·이슈 거버넌스 상시 규칙(rules/AGENTS.md)과 내용별 6개 전문 스킬 및 통합 오케스트레이터를 함께 제공하는 Google Antigravity 올인원 플러그인입니다.",
+      "author": {
+        "name": "Park Jun-Hong",
+        "email": "parkjunhong77@gmail.com"
+      },
+      "repository": "https://github.com/ai-agents-srp-hub/agy-plugin-docs-governance",
+      "license": "Apache-2.0",
+      "source": {
+        "url": "https://github.com/ai-agents-srp-hub/agy-plugin-docs-governance/archive/679756e62b058916155df0a9778457a5a7bc2252.zip",
+        "sha256": "67fb67c26b11e303f9406d8f7036a157b1966e1010ba0a8a68e9ac46a3621ba8"
+      }
     }
   ]
 }
